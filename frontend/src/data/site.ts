@@ -115,11 +115,12 @@ export type Project = {
   category: string;
   year: number;
   summary: string;
-  challenge: string;
-  solution: string;
+  /** Optional case-study text; the modal hides these sections when missing. */
+  challenge?: string;
+  solution?: string;
   results: { value: string; label: string }[];
   services: string[];
-  /** Visual theme for the generated artwork. Swap for `image` once you have real screenshots. */
+  /** Colours of the frame around the preview (and the fallback artwork). */
   art: {
     from: string;
     to: string;
@@ -127,123 +128,21 @@ export type Project = {
     ink: string;
     variant: "dunes" | "orbs" | "grid" | "bars" | "waves" | "blocks";
   };
-  /** Optional path to a real screenshot in /public, e.g. "/work/aurora.jpg" */
+  /** Optional screenshot: a path in /public (e.g. "/work/aurora.jpg") or a full https URL. */
   image?: string;
+  /** Main link, shown on the card (live site, store listing or repo). */
+  url?: string;
+  /** Buttons in the project modal, e.g. "Visit live site", "View code", "Case study". */
+  links?: { label: string; href: string }[];
+  /** Page shown in the live preview: an iframe when the site allows embedding, else its screenshot. */
+  previewUrl?: string;
+  /** Whether `previewUrl` may be shown in an iframe (some sites, like Play Store, refuse). */
+  embeddable?: boolean;
+  /** Short highlights listed in the modal. */
+  features?: string[];
 };
 
-export const projects: Project[] = [
-  {
-    slug: "sahara-retreats",
-    title: "Sahara Retreats",
-    client: "Sahara Retreats Ltd.",
-    category: "Brand · Website",
-    year: 2026,
-    summary: "A storytelling booking site for luxury desert camps, built around parallax journeys.",
-    challenge:
-      "Bookings relied on third-party portals and the brand felt generic next to competitors charging half the price.",
-    solution:
-      "We rebuilt the identity around the golden hour and designed an immersive, parallax-led site with a direct booking flow.",
-    results: [
-      { value: "+212%", label: "Direct bookings" },
-      { value: "3.4×", label: "Time on site" },
-      { value: "0.9s", label: "Largest paint" },
-    ],
-    services: ["Brand identity", "Web design", "Development"],
-    art: { from: "#f7b27a", to: "#c8622e", accent: "#fff1e0", ink: "#3b1a0b", variant: "dunes" },
-  },
-  {
-    slug: "lumen-health",
-    title: "Lumen Health",
-    client: "Lumen Health Inc.",
-    category: "Product · Mobile App",
-    year: 2025,
-    summary: "A calm, clinical-grade companion app helping 80k patients manage chronic care.",
-    challenge:
-      "Patients were dropping off within a week — the old app felt like paperwork, not support.",
-    solution:
-      "A research-led redesign with daily micro-check-ins, gentle motion and a care-team chat built in.",
-    results: [
-      { value: "64%", label: "30-day retention" },
-      { value: "4.8★", label: "App Store rating" },
-      { value: "80k", label: "Active patients" },
-    ],
-    services: ["UX research", "Product design", "React Native"],
-    art: { from: "#c9ecef", to: "#6cc3cf", accent: "#ffffff", ink: "#0d3439", variant: "orbs" },
-  },
-  {
-    slug: "vanta-labs",
-    title: "Vanta Labs",
-    client: "Vanta Labs",
-    category: "SaaS · Web Platform",
-    year: 2025,
-    summary: "Developer-first analytics dashboard and marketing site for an AI infrastructure startup.",
-    challenge:
-      "A powerful product hidden behind a confusing interface and a site that didn't explain it.",
-    solution:
-      "We untangled the information architecture, created a dark design system and shipped a WebGL-powered launch site.",
-    results: [
-      { value: "$18M", label: "Series A after launch" },
-      { value: "-41%", label: "Onboarding time" },
-      { value: "2×", label: "Trial sign-ups" },
-    ],
-    services: ["Product design", "Design system", "Next.js"],
-    art: { from: "#2a2633", to: "#14121a", accent: "#b9a6ff", ink: "#ece7ff", variant: "grid" },
-  },
-  {
-    slug: "kinfolk-coffee",
-    title: "Kinfolk Coffee",
-    client: "Kinfolk Roasters",
-    category: "E-commerce · Brand",
-    year: 2024,
-    summary: "A retro-inspired rebrand and subscription storefront for a specialty roaster.",
-    challenge: "Great coffee, forgettable packaging, and an online store that converted at 0.8%.",
-    solution:
-      "A warm, vintage-flavoured identity, illustrated packaging and a headless Shopify store with subscriptions.",
-    results: [
-      { value: "3.1%", label: "Conversion rate" },
-      { value: "+5k", label: "Subscribers" },
-      { value: "+178%", label: "Online revenue" },
-    ],
-    services: ["Brand identity", "Packaging", "Shopify"],
-    art: { from: "#e9d6b9", to: "#b98a57", accent: "#2a1a0d", ink: "#2a1a0d", variant: "bars" },
-  },
-  {
-    slug: "saltwater-studio",
-    title: "Saltwater",
-    client: "Saltwater Surf Co.",
-    category: "Website · Motion",
-    year: 2024,
-    summary: "An editorial, video-first site for a sustainable surf brand riding a global launch.",
-    challenge: "Launch a new product line in 12 markets with one site and a tiny team.",
-    solution:
-      "A modular CMS, cinematic scroll-driven product stories and a localisation workflow the team owns.",
-    results: [
-      { value: "12", label: "Markets launched" },
-      { value: "+96%", label: "Organic traffic" },
-      { value: "Awwwards", label: "Honorable mention" },
-    ],
-    services: ["Art direction", "Motion", "Headless CMS"],
-    art: { from: "#bfe3d6", to: "#3f8f86", accent: "#fef6e4", ink: "#0e2f2b", variant: "waves" },
-  },
-  {
-    slug: "orbit-nine",
-    title: "Orbit/9",
-    client: "Orbit Nine Fintech",
-    category: "Fintech · App & Web",
-    year: 2023,
-    summary: "A bold, playful banking experience for freelancers and creative teams.",
-    challenge: "Make business banking feel human without losing trust.",
-    solution:
-      "A colourful block-based design language, clear money flows and delightful micro-interactions.",
-    results: [
-      { value: "250k", label: "Accounts opened" },
-      { value: "+38", label: "NPS points" },
-      { value: "4.9★", label: "Play Store rating" },
-    ],
-    services: ["Brand", "Product design", "Mobile"],
-    art: { from: "#f3d9f0", to: "#d38fc8", accent: "#15120f", ink: "#2b0f28", variant: "blocks" },
-  },
-];
+// The projects themselves live in ./projects.ts.
 
 export const stats = [
   { value: 140, suffix: "+", label: "Projects shipped" },

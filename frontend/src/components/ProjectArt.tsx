@@ -1,5 +1,9 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import type { Project } from "@/data/site";
+import { LivePreview } from "./LivePreview";
 
 /** Abstract illustration for each project variant (drawn on a 400×250 canvas). */
 function Illustration({ art }: { art: Project["art"] }) {
@@ -82,19 +86,51 @@ function Illustration({ art }: { art: Project["art"] }) {
 
 /**
  * A "browser window on a coloured stage" artwork, echoing the parallax template.
- * Pass `project.image` to show a real screenshot instead of the generated illustration.
+ * Inside the window: a live iframe of the site when it allows embedding, over its
+ * screenshot (`project.image`), over the generated illustration.
  */
-export function ProjectArt({ project, className = "" }: { project: Project; className?: string }) {
+export function ProjectArt({
+  project,
+  className = "",
+  interactive = false,
+}: {
+  project: Project;
+  className?: string;
+  /** Let visitors use the embedded site (project modal); cards keep it click-through. */
+  interactive?: boolean;
+}) {
   const { art } = project;
   const dark = art.variant === "grid";
+  const [failed, setFailed] = useState<string | null>(null);
+  const image = project.image && failed !== project.image ? project.image : undefined;
+  const remote = image ? /^https?:\/\//.test(image) : false;
+  const live = project.embeddable && project.previewUrl ? project.previewUrl : undefined;
   return (
     <div
       className={`relative overflow-hidden ${className}`}
       style={{ background: `linear-gradient(140deg, ${art.from}, ${art.to})` }}
     >
-      <div className="absolute inset-[9%] overflow-hidden rounded-xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-        {project.image ? (
-          <Image src={project.image} alt={`${project.title} screenshot`} fill className="object-cover" sizes="(min-width: 1024px) 60vw, 100vw" />
+      <div className="absolute inset-[9%] overflow-hidden rounded-xl bg-paper shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+        {image && remote ? (
+          // Live screenshots come from an external service, so a plain <img> (no next/image domain config) with a fallback.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(image)}
+            className="absolute inset-0 size-full object-cover object-top"
+          />
+        ) : image ? (
+          <Image
+            src={image}
+            alt={`${project.title} screenshot`}
+            fill
+            onError={() => setFailed(image)}
+            className="object-cover object-top"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
         ) : (
           <svg
             viewBox="0 0 400 250"
@@ -106,23 +142,29 @@ export function ProjectArt({ project, className = "" }: { project: Project; clas
           </svg>
         )}
 
-        {/* faux site chrome */}
-        <div
-          className="absolute inset-x-0 top-0 flex items-center justify-between px-[5%] py-[3.5%] text-[clamp(6px,0.8vw,11px)]"
-          style={{ color: dark ? art.ink : art.variant === "dunes" ? "#3b1a0b" : art.ink }}
-        >
-          <span className="font-serif font-semibold italic">{project.title}</span>
-          <span className="hidden gap-[1.2em] opacity-80 sm:flex">
-            <span>Work</span>
-            <span>About</span>
-            <span>Contact</span>
-          </span>
-        </div>
-        <div className="absolute inset-x-[5%] bottom-[7%] flex items-center gap-[0.4em]" aria-hidden>
-          <span className="h-[3px] w-[6%] rounded-full bg-white/90" />
-          <span className="h-[3px] w-[2.5%] rounded-full bg-white/50" />
-          <span className="h-[3px] w-[2.5%] rounded-full bg-white/50" />
-        </div>
+        {live && <LivePreview src={live} title={project.title} interactive={interactive} />}
+
+        {/* faux site chrome, only over the generated artwork */}
+        {!image && !live && (
+          <>
+            <div
+              className="absolute inset-x-0 top-0 flex items-center justify-between px-[5%] py-[3.5%] text-[clamp(6px,0.8vw,11px)]"
+              style={{ color: dark ? art.ink : art.variant === "dunes" ? "#3b1a0b" : art.ink }}
+            >
+              <span className="font-serif font-semibold italic">{project.title}</span>
+              <span className="hidden gap-[1.2em] opacity-80 sm:flex">
+                <span>Work</span>
+                <span>About</span>
+                <span>Contact</span>
+              </span>
+            </div>
+            <div className="absolute inset-x-[5%] bottom-[7%] flex items-center gap-[0.4em]" aria-hidden>
+              <span className="h-[3px] w-[6%] rounded-full bg-white/90" />
+              <span className="h-[3px] w-[2.5%] rounded-full bg-white/50" />
+              <span className="h-[3px] w-[2.5%] rounded-full bg-white/50" />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -67,7 +67,7 @@ export function ProjectModal({
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper/85 px-5 py-4 backdrop-blur md:px-10">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-                Case study · {project.year}
+                Project · {project.year}
               </span>
               <button
                 ref={closeRef}
@@ -92,8 +92,26 @@ export function ProjectModal({
                 {project.title}
               </h2>
               <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">{project.summary}</p>
+              {project.links?.length ? (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {project.links.map((l, i) => (
+                    <Button key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" variant={i === 0 ? "solid" : "outline"}>
+                      {l.label}
+                    </Button>
+                  ))}
+                </div>
+              ) : null}
 
-              <ProjectArt project={project} className="mt-12 aspect-[16/9] rounded-[1.75rem] border-2 border-ink" />
+              <ProjectArt
+                project={project}
+                interactive
+                className="mt-12 aspect-[16/10] rounded-[1.75rem] border-2 border-ink"
+              />
+              {project.embeddable && project.previewUrl && (
+                <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                  Live preview · scroll and click inside to try it
+                </p>
+              )}
 
               <dl className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
                 {project.results.map((r) => (
@@ -108,7 +126,7 @@ export function ProjectModal({
                 <div className="md:col-span-3">
                   <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Client</h3>
                   <p className="mt-2">{project.client}</p>
-                  <h3 className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">Services</h3>
+                  <h3 className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">Stack</h3>
                   <ul className="mt-2 space-y-1">
                     {project.services.map((s) => (
                       <li key={s}>{s}</li>
@@ -116,14 +134,31 @@ export function ProjectModal({
                   </ul>
                 </div>
                 <div className="space-y-10 md:col-span-8 md:col-start-5">
-                  <section>
-                    <h3 className="font-serif text-3xl">The challenge</h3>
-                    <p className="mt-3 text-lg text-ink/80">{project.challenge}</p>
-                  </section>
-                  <section>
-                    <h3 className="font-serif text-3xl">Our approach</h3>
-                    <p className="mt-3 text-lg text-ink/80">{project.solution}</p>
-                  </section>
+                  {project.challenge && (
+                    <section>
+                      <h3 className="font-serif text-3xl">The challenge</h3>
+                      <p className="mt-3 text-lg text-ink/80">{project.challenge}</p>
+                    </section>
+                  )}
+                  {project.solution && (
+                    <section>
+                      <h3 className="font-serif text-3xl">The approach</h3>
+                      <p className="mt-3 text-lg text-ink/80">{project.solution}</p>
+                    </section>
+                  )}
+                  {project.features?.length ? (
+                    <section>
+                      <h3 className="font-serif text-3xl">Highlights</h3>
+                      <ul className="mt-4 space-y-3">
+                        {project.features.map((f) => (
+                          <li key={f} className="flex gap-3 text-lg text-ink/80">
+                            <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-clay" />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
                 </div>
               </div>
 

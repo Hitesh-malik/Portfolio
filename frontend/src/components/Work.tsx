@@ -3,7 +3,8 @@
 import { useLenis } from "lenis/react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { projects, type Project } from "@/data/site";
+import { projects } from "@/data/projects";
+import type { Project } from "@/data/site";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ProjectArt } from "./ProjectArt";
 import { ProjectModal } from "./ProjectModal";
@@ -32,7 +33,18 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               {project.title}
             </button>
           </h3>
-          <p className="mt-2 max-w-md text-muted">{project.summary}</p>
+          <p className="mt-2 line-clamp-2 max-w-md text-muted">{project.summary}</p>
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] underline-offset-4 hover:text-clay hover:underline"
+            >
+              {new URL(project.url).host.replace(/^www\./, "")}
+              <ArrowIcon />
+            </a>
+          )}
         </div>
         <div className="shrink-0 text-right">
           <p className="font-serif text-2xl text-clay md:text-3xl">{project.results[0].value}</p>
