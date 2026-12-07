@@ -26,6 +26,16 @@ const github = (repo: string) => ({ label: "View code", href: `https://github.co
 
 const entries: Entry[] = [
   {
+    title: "The Dry Factory",
+    url: "https://thedryfactory.com/",
+    summary: "Online store for freeze-dried fruit snacks, smoothie premixes and fruit chocolates, made in India.",
+    type: "Website",
+    stack: ["React", "Vite", "TypeScript"],
+    year: 2026,
+    client: "The Dry Factory",
+    links: [github("MAyankprine20001/freeze-dried-fruit-store")],
+  },
+  {
     title: "TradingSpear",
     url: "https://www.tradingspear.com/",
     summary: "Forex broker website covering account types, trading platforms, markets and trader tools, with live TradingView tickers.",
@@ -52,16 +62,6 @@ const entries: Entry[] = [
       "Market spreads & swaps tables for Forex, CFDs, metals and indices",
       "RTL / LTR layouts with an English, Dutch and Spanish switcher",
     ],
-  },
-  {
-    title: "The Dry Factory",
-    url: "https://thedryfactory.com/",
-    summary: "Online store for freeze-dried fruit snacks, smoothie premixes and fruit chocolates, made in India.",
-    type: "Website",
-    stack: ["React", "Vite", "TypeScript"],
-    year: 2026,
-    client: "The Dry Factory",
-    links: [github("MAyankprine20001/freeze-dried-fruit-store")],
   },
   {
     title: "Vectofi",
