@@ -1,6 +1,6 @@
 /**
  * All site content lives here. Edit this file to change the studio name,
- * services, projects, testimonials, etc. Later this can be served by the backend.
+ * services, process, contact details, etc. Later this can be served by the backend.
  */
 
 export const site = {
@@ -11,6 +11,8 @@ export const site = {
     "We design and build brands, websites and digital products that move people — and move the numbers.",
   email: "hello@miragestudio.co",
   phone: "+1 (555) 014-2290",
+  /** WhatsApp number for the contact form: country code + number, digits only (e.g. 919876543210). */
+  whatsapp: "15550142290",
   location: "Remote · Worldwide",
   founded: 2016,
   year: 2026,
@@ -132,12 +134,7 @@ export type Project = {
 
 // The projects themselves live in ./projects.ts.
 
-export const stats = [
-  { value: 140, suffix: "+", label: "Projects shipped" },
-  { value: 60, suffix: "+", label: "Clients worldwide" },
-  { value: 18, suffix: "", label: "Design awards" },
-  { value: 97, suffix: "%", label: "Client retention" },
-];
+// Stats are counted from the projects in ./projects.ts.
 
 export const processSteps = [
   {
@@ -173,32 +170,3 @@ export const processSteps = [
     deliverables: ["Launch plan", "Analytics", "Ongoing support"],
   },
 ];
-
-export const testimonials = [
-  {
-    quote:
-      "Mirage didn't just redesign our website — they reshaped how we talk about ourselves. Direct bookings tripled in the first season.",
-    name: "Amira Haddad",
-    role: "Founder, Sahara Retreats",
-  },
-  {
-    quote:
-      "The most collaborative team we've worked with. Weekly demos, zero surprises, and an app our patients genuinely love.",
-    name: "Dr. Jonas Weber",
-    role: "CPO, Lumen Health",
-  },
-  {
-    quote:
-      "They understood a deeply technical product faster than some of our engineers. The launch site helped us close our Series A.",
-    name: "Priya Raman",
-    role: "CEO, Vanta Labs",
-  },
-  {
-    quote:
-      "Our new brand finally looks as good as our coffee tastes. Subscriptions took off within weeks of launch.",
-    name: "Marcus Bell",
-    role: "Co-owner, Kinfolk Roasters",
-  },
-];
-
-export const budgets = ["< $10k", "$10k – 25k", "$25k – 50k", "$50k +"];

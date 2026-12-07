@@ -6,7 +6,6 @@ import { Navbar } from "@/components/Navbar";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
 import { Stats } from "@/components/Stats";
-import { Testimonials } from "@/components/Testimonials";
 import { Work } from "@/components/Work";
 
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
         <Work />
         <Stats />
         <Process />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

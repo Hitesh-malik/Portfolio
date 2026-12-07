@@ -294,3 +294,12 @@ export const projects: Project[] = entries.map((e, i) => {
     embeddable: !NO_IFRAME.includes(new URL(e.url).host),
   };
 });
+
+/** The numbers in the Stats section, counted from the projects above so they stay current. */
+const years = entries.map((e) => e.year);
+export const stats = [
+  { value: entries.length, suffix: "", label: "Projects shipped" },
+  { value: new Set(entries.flatMap((e) => (e.client ? [e.client] : []))).size, suffix: "", label: "Clients & brands" },
+  { value: new Set(entries.flatMap((e) => e.stack)).size, suffix: "", label: "Technologies used" },
+  { value: Math.max(...years) - Math.min(...years), suffix: "+", label: "Years building" },
+];

@@ -2,13 +2,16 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent } from "react";
-import { budgets, site } from "@/data/site";
+import { site } from "@/data/site";
 import { Button } from "./ui/Button";
 import { EASE_OUT, Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
 import { SplitText } from "./ui/SplitText";
 
-type Status = "idle" | "sending" | "sent";
+type Status = "idle" | "sent";
+
+const whatsappUrl = (text?: string) =>
+  `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 const field =
   "peer w-full rounded-xl border-2 border-ink/15 bg-sand/60 px-4 pt-6 pb-2 outline-none transition-colors placeholder-transparent focus:border-ink focus:bg-paper";
@@ -17,14 +20,23 @@ const floatLabel =
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
-  const [budget, setBudget] = useState(budgets[1]);
+  const [chatUrl, setChatUrl] = useState(whatsappUrl());
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  // Opens WhatsApp with the form filled in as a ready-to-send message.
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("sending");
-    // TODO: wire this to the backend, e.g.
-    // await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact`, { method: "POST", body: new FormData(e.currentTarget) });
-    await new Promise((r) => setTimeout(r, 1200));
+    const data = new FormData(e.currentTarget);
+    const get = (key: string) => String(data.get(key) ?? "").trim();
+    const company = get("company");
+    const text = [
+      `Hi! I'm ${get("name")}${company ? ` from ${company}` : ""}.`,
+      `Email: ${get("email")}`,
+      "",
+      get("message"),
+    ].join("\n");
+    const url = whatsappUrl(text);
+    setChatUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
     setStatus("sent");
   }
 
@@ -32,7 +44,7 @@ export function Contact() {
     <section id="contact" className="relative bg-sand px-5 py-24 md:px-8 md:py-36">
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <SectionLabel index="06">Start a project</SectionLabel>
+          <SectionLabel index="05">Start a project</SectionLabel>
           <SplitText
             text={"Have an idea?\nLet's make it real."}
             accent={["real."]}
@@ -40,8 +52,8 @@ export function Contact() {
           />
           <Reveal>
             <p className="mt-6 max-w-md text-muted">
-              Tell us a little about your project and we&apos;ll get back within one business day
-              with next steps — no pressure, no jargon.
+              Tell us a little about your project and send it straight to WhatsApp. We&apos;ll get
+              back with next steps — no pressure, no jargon.
             </p>
 
             <dl className="mt-12 grid gap-8 sm:grid-cols-2">
@@ -54,8 +66,17 @@ export function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Phone</dt>
-                <dd className="mt-2 font-serif text-2xl">{site.phone}</dd>
+                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted">WhatsApp</dt>
+                <dd className="mt-2">
+                  <a
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-serif text-2xl underline decoration-clay decoration-2 underline-offset-4 hover:text-clay"
+                  >
+                    {site.phone}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Based</dt>
@@ -96,12 +117,15 @@ export function Contact() {
                       <path d="M5 12.5 10 17 19 7" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </motion.span>
-                  <h3 className="mt-8 font-serif text-4xl">Message received!</h3>
+                  <h3 className="mt-8 font-serif text-4xl">Almost there!</h3>
                   <p className="mt-3 max-w-sm text-muted">
-                    Thanks for reaching out. We&apos;ll reply within one business day.
+                    WhatsApp has opened with your message. Just press send there and we&apos;ll get back to you.
                   </p>
-                  <button type="button" onClick={() => setStatus("idle")} className="mt-8 text-sm underline underline-offset-4">
-                    Send another message
+                  <Button href={chatUrl} target="_blank" rel="noopener noreferrer" className="mt-8">
+                    Open WhatsApp again
+                  </Button>
+                  <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm underline underline-offset-4">
+                    Write another message
                   </button>
                 </motion.div>
               ) : (
@@ -128,40 +152,14 @@ export function Contact() {
                     <label htmlFor="company" className={floatLabel}>Company (optional)</label>
                   </div>
 
-                  <fieldset>
-                    <legend className="mb-3 text-sm text-muted">Project budget</legend>
-                    <div className="flex flex-wrap gap-2">
-                      {budgets.map((b) => (
-                        <label
-                          key={b}
-                          className={`cursor-pointer rounded-full border-2 px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-clay ${
-                            budget === b ? "border-ink bg-ink text-paper" : "border-ink/15 hover:border-ink"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="budget"
-                            value={b}
-                            checked={budget === b}
-                            onChange={() => setBudget(b)}
-                            className="sr-only"
-                          />
-                          {b}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-
                   <div className="relative">
                     <textarea id="message" name="message" required rows={5} placeholder="Message" className={`${field} resize-none`} />
                     <label htmlFor="message" className={floatLabel}>Tell us about your project</label>
                   </div>
 
                   <div className="flex flex-col-reverse items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
-                    <p className="text-xs text-muted">We&apos;ll never share your details.</p>
-                    <Button type="submit" disabled={status === "sending"} className="disabled:opacity-60">
-                      {status === "sending" ? "Sending…" : "Send message"}
-                    </Button>
+                    <p className="text-xs text-muted">Opens WhatsApp with your message ready to send.</p>
+                    <Button type="submit">Let&apos;s connect</Button>
                   </div>
                 </motion.form>
               )}

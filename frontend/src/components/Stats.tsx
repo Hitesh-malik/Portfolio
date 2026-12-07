@@ -2,7 +2,7 @@
 
 import { animate, useInView } from "motion/react";
 import { useEffect, useRef } from "react";
-import { stats } from "@/data/site";
+import { stats } from "@/data/projects";
 import { Reveal } from "./ui/Reveal";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
