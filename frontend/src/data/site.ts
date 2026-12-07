@@ -30,18 +30,6 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
-/** Fictional client wordmarks — `style` picks a typographic treatment. */
-export const clients: { name: string; style: "serif" | "sans" | "mono" | "italic" }[] = [
-  { name: "Northpeak", style: "sans" },
-  { name: "lumen", style: "italic" },
-  { name: "VANTA LABS", style: "mono" },
-  { name: "Oasis & Co", style: "serif" },
-  { name: "kinfolk", style: "sans" },
-  { name: "Halcyon", style: "italic" },
-  { name: "ORBIT/9", style: "mono" },
-  { name: "Saltwater", style: "serif" },
-];
-
 export type Service = {
   no: string;
   title: string;
