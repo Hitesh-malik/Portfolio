@@ -26,6 +26,34 @@ const github = (repo: string) => ({ label: "View code", href: `https://github.co
 
 const entries: Entry[] = [
   {
+    title: "TradingSpear",
+    url: "https://www.tradingspear.com/",
+    summary: "Forex broker website covering account types, trading platforms, markets and trader tools, with live TradingView tickers.",
+    type: "Website",
+    stack: ["HTML", "Bootstrap", "jQuery", "Swiper"],
+    year: 2026,
+    client: "TradingSpear",
+    features: [
+      "Standard, Commission and STP Pro account pages",
+      "Economic calendar, market news, calculators and signals",
+      "Live TradingView ticker tape and language switcher",
+    ],
+  },
+  {
+    title: "Algo Bank",
+    url: "https://algobanc.com/",
+    summary: "Trading website for gold, shares, currency and crypto, with account opening, platform and market pages.",
+    type: "Website",
+    stack: ["HTML", "Bootstrap", "jQuery"],
+    year: 2026,
+    client: "Algo Bank",
+    features: [
+      "Gold, shares, currency and crypto trading pages",
+      "Market spreads & swaps tables for Forex, CFDs, metals and indices",
+      "RTL / LTR layouts with an English, Dutch and Spanish switcher",
+    ],
+  },
+  {
     title: "The Dry Factory",
     url: "https://thedryfactory.com/",
     summary: "Online store for freeze-dried fruit snacks, smoothie premixes and fruit chocolates, made in India.",
@@ -203,6 +231,20 @@ const entries: Entry[] = [
     stack: ["HTML", "CSS"],
     year: 2025,
     links: [github("MAyankprine20001/ottfile")],
+  },
+  {
+    title: "CentricOne",
+    url: "https://agency-site-delta-lilac.vercel.app/",
+    summary: "Website for a mobile app, web & AI development agency, with service pillars, case studies and a project cost estimator.",
+    type: "Website",
+    stack: ["Next.js", "React", "Tailwind CSS"],
+    year: 2026,
+    client: "CentricOne",
+    features: [
+      "Six service pillars with dedicated detail pages",
+      "Drag / swipe / rotate case-study carousel",
+      "Project cost estimator and discovery-call booking",
+    ],
   },
 ];
 
